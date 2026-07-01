@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Market Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Crypto Market Analysis Results</h1>
+        <div class="panel">
+            {% if results %}
+                <p>{{ results|length }} results found</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Opening Price</th>
+                            <th>Closing Price</th>
+                            <th>Market Cap</th>
+                            <th>Volume / Market Cap (%)</th>
+                            <th>Price Change (%)</th>
+                            <th>Last Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                            <tr>
+                                <td>{{ result.symbol }}</td>
+                                <td>{{ result.name }}</td>
+                                <td>{{ result.date }}</td>
+                                <td>{{ result.opening_price }}</td>
+                                <td>{{ result.closing_price }}</td>
+                                <td>{{ result.market_cap }}</td>
+                                <td>{{ result.volume_to_market_cap_percentage|round(2) }}</td>
+                                <td>{{ result.price_change|round(2) }}</td>
+                                <td>{{ result.last_updated }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No results found.</p>
+            {% endif %}
+            <div class="actions">
+                <a href="/" class="button">Back</a>
+                {% if results %}
+                    <form method="POST" action="/export" style="display:inline;">
+                        {% for key, value in filters.items() %}
+                            <input type="hidden" name="{{ key }}" value="{{ value }}">
+                        {% endfor %}
+                        <button type="submit">Export to Excel</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

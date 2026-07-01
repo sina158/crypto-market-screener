@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Market Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Crypto Market Analysis</h1>
+        <div class="panel">
+            <form id="analysis-form" method="POST" action="/analyze" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="time-span">Time Span (days):</label>
+                    <input type="range" id="time-span" name="time-span" min="1" max="7" value="1" oninput="updateTimeSpanValue(this.value)">
+                    <span id="time-span-value">1</span> days
+                </div>
+                <div class="form-group">
+                    <label for="min-market-cap">Minimum Market Cap (in million/billion):</label>
+                    <div class="inline-inputs">
+                        <input type="text" id="min-market-cap-value" name="min-market-cap-value" pattern="^[1-9][0-9]?$" placeholder="1-99" required>
+                        <select id="min-market-cap-unit" name="min-market-cap-unit">
+                            <option value="million">Million</option>
+                            <option value="billion">Billion</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="max-market-cap">Maximum Market Cap (in million/billion):</label>
+                    <div class="inline-inputs">
+                        <input type="text" id="max-market-cap-value" name="max-market-cap-value" pattern="^[1-9][0-9]?$" placeholder="1-99" required>
+                        <select id="max-market-cap-unit" name="max-market-cap-unit">
+                            <option value="million">Million</option>
+                            <option value="billion">Billion</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="value-market-cap-percentage">Coin Value / Market Cap (%):</label>
+                    <input type="number" id="value-market-cap-percentage" name="value-market-cap-percentage" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="price-delta">Price Delta (%):</label>
+                    <input type="number" id="price-delta" name="price-delta" min="0" max="100" required>
+                </div>
+                <button type="submit">Analyze</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function updateTimeSpanValue(value) {
+            document.getElementById('time-span-value').textContent = value;
+        }
+
+        function validateForm() {
+            const minMarketCapValue = document.getElementById('min-market-cap-value').value;
+            const maxMarketCapValue = document.getElementById('max-market-cap-value').value;
+            const pattern = /^[1-9][0-9]?$/;
+            if (!pattern.test(minMarketCapValue) || !pattern.test(maxMarketCapValue)) {
+                alert("Market Cap values must be numbers between 1 and 99.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
